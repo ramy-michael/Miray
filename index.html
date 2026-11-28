@@ -43,9 +43,23 @@ a{color:#E8B84A}a:hover{color:#FFD97A}
 #musicBtn.on span{animation:eq .9s ease-in-out infinite}#musicBtn.on span:nth-child(2){animation-delay:.2s}#musicBtn.on span:nth-child(3){animation-delay:.4s}#musicBtn.on span:nth-child(4){animation-delay:.1s}
 #musicBtn.off{animation:glow 2s ease-in-out infinite}
 @media(max-width:700px){.orn.hide-m{display:none}}
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 35%,#2E6B45 0%,#154229 45%,#0C2A1C 85%);transition:opacity .9s ease,transform .9s ease,visibility .9s}
+#intro.gone{opacity:0;transform:scale(1.08);visibility:hidden;pointer-events:none}
+#intro .gold{font-family:'Cinzel Decorative',serif;font-weight:900;font-size:clamp(64px,16vw,140px);line-height:1;letter-spacing:6px;direction:ltr}
+#enterBtn{min-height:60px;padding:0 42px;border-radius:999px;border:2px solid rgba(255,255,255,.75);background:linear-gradient(135deg,#D62839,#A51C2A);color:#fff;font:800 21px 'Cairo',sans-serif;cursor:pointer;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,40,57,.6)}50%{box-shadow:0 0 0 18px rgba(214,40,57,0)}}
+body.locked{overflow:hidden}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="intro" role="dialog" aria-label="مرحبًا بكم في سهرة MIRAY">
+  <svg class="glow bob" viewBox="0 0 100 100" aria-hidden="true" style="width:96px;height:96px"><path d="M50 2 L58 42 L98 50 L58 58 L50 98 L42 58 L2 50 L42 42 Z" fill="#FFE29A"></path><path d="M50 26 L54 46 L74 50 L54 54 L50 74 L46 54 L26 50 L46 46 Z" fill="#FFFFFF"></path></svg>
+  <p style="margin:0;font-family:'Aref Ruqaa',serif;font-size:26px;color:#FFFFFF">كاتدرائية رئيس الملائكة ميخائيل بأسيوط</p>
+  <div class="gold">MIRAY</div>
+  <p style="margin:0 0 10px;font-family:'Aref Ruqaa',serif;font-size:clamp(24px,5vw,38px);color:#FFF3E6">المعجزة العجيبة التي غيّرت العالم</p>
+  <button id="enterBtn" type="button">ادخل السهرة</button>
+  <p style="margin:0;font-size:14px;color:#CFE6D5">شغّل الصوت واستمتع</p>
+</div>
 <div style="font-family: 'Cairo', sans-serif; color: #F6EBD0; background: #0C2A1C; overflow: hidden; direction: rtl">
 
 <!-- HERO -->
@@ -285,6 +299,8 @@ play();
 function first(e){if(e.target.closest&&e.target.closest('#musicBtn'))return;play();if(!a.paused)['pointerdown','touchend','keydown','click'].forEach(function(t){document.removeEventListener(t,first,true)})}
 ['pointerdown','touchend','keydown','click'].forEach(function(t){document.addEventListener(t,first,true)});
 b.addEventListener('click',function(){if(a.paused){muted=false;a.play()}else{muted=true;a.pause()}});
+var intro=document.getElementById('intro');
+document.getElementById('enterBtn').addEventListener('click',function(){muted=false;play();intro.classList.add('gone');document.body.classList.remove('locked');setTimeout(function(){intro.remove()},1000)});
 })();
 </script>
 </body>
