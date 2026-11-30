@@ -233,6 +233,17 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
+<!-- VIDEO -->
+<section style="padding: 80px 24px; background: #0C2A1C; text-align: center">
+  <p style="margin: 0; color: #E8B84A; font-weight: 600; letter-spacing: 2px">فيديو</p>
+  <h2 style="margin: 8px 0 34px; font-family: 'Aref Ruqaa', serif; font-size: 46px; color: #FFFFFF">لمحة من الفريق</h2>
+  <div class="card" style="position: relative; margin: 0 auto; width: min(100%, 360px); aspect-ratio: 478 / 850; border-radius: 30px; padding: 10px; box-sizing: border-box; background: linear-gradient(160deg, #B3202E, #7A1019); border: 1px solid rgba(255,255,255,.2); box-shadow: 0 30px 60px rgba(0,0,0,.45)">
+    <video id="teamVideo" controls playsinline preload="metadata" poster="video-poster.jpg" style="display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; background: #000">
+      <source src="video.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
 <!-- FATHERS -->
 <section style="padding: 70px 24px; background: #0C2A1C; text-align: center">
   <p style="margin: 0 0 22px; color: #CFE6D5; font-size: 17px">بحضور</p>
@@ -299,6 +310,9 @@ play();
 function first(e){if(e.target.closest&&e.target.closest('#musicBtn'))return;play();if(!a.paused)['pointerdown','touchend','keydown','click'].forEach(function(t){document.removeEventListener(t,first,true)})}
 ['pointerdown','touchend','keydown','click'].forEach(function(t){document.addEventListener(t,first,true)});
 b.addEventListener('click',function(){if(a.paused){muted=false;a.play()}else{muted=true;a.pause()}});
+var v=document.getElementById('teamVideo'),resume=false;
+if(v){v.addEventListener('play',function(){resume=!a.paused;a.pause()});
+['pause','ended'].forEach(function(t){v.addEventListener(t,function(){if(resume&&!muted)a.play();resume=false})});}
 var intro=document.getElementById('intro');
 document.getElementById('enterBtn').addEventListener('click',function(){muted=false;play();intro.classList.add('gone');document.body.classList.remove('locked');setTimeout(function(){intro.remove()},1000)});
 })();
